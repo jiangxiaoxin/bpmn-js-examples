@@ -1,0 +1,36 @@
+{
+  "name": "Comment",
+  "uri": "http://example.com/bpmn/comments/1.0",
+  "prefix": "comment",
+  "xml": {
+    "tagAlias": "lowerCase"
+  },
+  "associations": [],
+  "types": [
+    {
+      "name": "Comment",
+      "superClass": ["Element"],
+      "meta": {
+        "allowedIn": ["*"]
+      },
+      "properties": [
+        {
+          "name": "author",
+          "isAttr": true,
+          "type": "String"
+        },
+        {
+          "name": "content",
+          "isBody": true,
+          "type": "String"
+        },
+        {
+          "name": "timestamp",
+          "isAttr": true,
+          "type": "String"
+        }
+      ]
+    }
+  ],
+  "emumerations": []
+}

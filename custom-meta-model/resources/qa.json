@@ -41,7 +41,7 @@
       ]
     },
     {
-      "name": "Comment",
+      "name": "Comment", 
       "properties": [
         {
           "name": "author",

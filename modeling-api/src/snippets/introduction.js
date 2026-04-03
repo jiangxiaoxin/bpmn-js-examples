@@ -36,9 +36,11 @@ function fn(modeler) {
   modeling.connect(startEvent, task);
 }
 
+
+
 export default {
   id: 'introduction',
   name: 'Introduction',
   description: 'An introduction to the modules of bpmn-js that can be used to create and connect shapes.',
-  fn
+  fn,
 };

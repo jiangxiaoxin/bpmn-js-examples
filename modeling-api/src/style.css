@@ -174,4 +174,28 @@ a:link {
   width: 50%;
   height: 100%;
   overflow: hidden;
+  position: relative;
+}
+
+.print-xml-btn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  padding: 8px 16px;
+  background-color: var(--color-blue-205-100-45);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.print-xml-btn:hover {
+  background-color: var(--color-blue-205-100-50);
+}
+
+.print-xml-btn:active {
+  background-color: var(--color-blue-205-100-40);
 }

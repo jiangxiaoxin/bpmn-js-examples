@@ -6,6 +6,7 @@ import 'bpmn-js/dist/assets/bpmn-font/css/bpmn-embedded.css';
 import BpmnViewer from 'bpmn-js';
 
 import sampleProcess from '../resources/sample.bpmn';
+import demo1 from '../resources/demo1.bpmn'
 
 import qaPackage from '../resources/qa';
 
@@ -17,6 +18,7 @@ var viewer = new BpmnViewer({
 });
 
 viewer.importXML(sampleProcess);
+// viewer.importXML(demo1);
 
 function getExtension(element, type) {
   if (!element.extensionElements) {
@@ -38,6 +40,8 @@ viewer.on('element.click', function(event) {
       score,
       message;
 
+      // debugger
+
   // do not allow on root element
   if (!element.parent) {
     return;
@@ -47,19 +51,24 @@ viewer.on('element.click', function(event) {
   score = businessObject.suitable;
 
   analysis = getExtension(businessObject, 'qa:AnalysisDetails');
+  console.log("🚀 ~ app.js:52 ~ analysis:", analysis)
+
 
   // right click
   if (event.originalEvent.ctrlKey) {
     var result = parseFloat(window.prompt('assign a new suitability score to ' + businessObject.id), 10);
+    console.log("🚀 ~ app.js:54 ~ result:", result)
+
 
     if (isNaN(result)) {
       return;
     }
 
-    businessObject.suitable = result;
+    businessObject.suitable = result; // businessObject 相当于当前这个节点的数据
 
     if (!analysis) {
       analysis = moddle.create('qa:AnalysisDetails');
+      // 在当前这个节点下又添加属性
       businessObject.extensionElements = businessObject.extensionElements || moddle.create('bpmn:ExtensionElements');
       businessObject.extensionElements.get('values').push(analysis);
     }

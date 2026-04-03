@@ -14,6 +14,9 @@
         </qa:analysisDetails>
       </bpmn2:extensionElements>
     </bpmn2:task>
+    <bpmn2:task id="Task_1" name="Examine Situation">
+      <bpmn2:outgoing>SequenceFlow_1</bpmn2:outgoing>
+    </bpmn2:task>
     <bpmn2:sequenceFlow id="SequenceFlow_1" name="" sourceRef="Task_1" targetRef="ExclusiveGateway_1"/>
     <bpmn2:exclusiveGateway id="ExclusiveGateway_1" name="Things OK?">
       <bpmn2:incoming>SequenceFlow_1</bpmn2:incoming>
